@@ -1,0 +1,100 @@
+import React, { useState } from "react";
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  TouchableOpacity, 
+  SafeAreaView 
+} from "react-native";
+
+export default function App() {
+
+  const [autoPilot, setAutoPilot] = useState(false);
+  const [balance, setBalance] = useState(1000);
+  const [riskState, setRiskState] = useState("STABLE");
+
+  const toggleAutoPilot = () => {
+    setAutoPilot(!autoPilot);
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+
+      <Text style={styles.title}>SALUBRIOUS OMEGA</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Account Balance</Text>
+        <Text style={styles.value}>${balance}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Risk State</Text>
+        <Text style={styles.value}>{riskState}</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Auto Pilot</Text>
+        <Text style={[
+          styles.value, 
+          { color: autoPilot ? "lime" : "red" }
+        ]}>
+          {autoPilot ? "ACTIVE" : "OFF"}
+        </Text>
+      </View>
+
+      <TouchableOpacity 
+        style={styles.button}
+        onPress={toggleAutoPilot}
+      >
+        <Text style={styles.buttonText}>
+          {autoPilot ? "STOP AUTO" : "START AUTO"}
+        </Text>
+      </TouchableOpacity>
+
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#0f0f0f",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "white",
+    marginBottom: 30
+  },
+  card: {
+    backgroundColor: "#1e1e1e",
+    width: "85%",
+    padding: 20,
+    borderRadius: 15,
+    marginBottom: 15
+  },
+  label: {
+    color: "gray",
+    fontSize: 14
+  },
+  value: {
+    color: "white",
+    fontSize: 22,
+    marginTop: 5
+  },
+  button: {
+    marginTop: 20,
+    backgroundColor: "#2962FF",
+    padding: 15,
+    borderRadius: 12,
+    width: "85%",
+    alignItems: "center"
+  },
+  buttonText: {
+    color: "white",
+    fontWeight: "bold",
+    fontSize: 16
+  }
+});
